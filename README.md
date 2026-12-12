@@ -481,6 +481,6 @@ Daftar pustaka lengkap tersedia pada proposal penelitian.
 
 **📘 PrediksiG3**: dari data ke keputusan yang lebih terarah.
 
-Dibuat dengan ❤️ oleh Kelompok 1 · Informatika Universitas Jember
+Dibuat oleh Kelompok 1 · Informatika Universitas Jember
 
 </div>
