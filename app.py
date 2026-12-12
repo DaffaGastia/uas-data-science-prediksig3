@@ -1,4 +1,6 @@
 from pathlib import Path
+import base64
+import mimetypes
 
 import altair as alt
 import joblib
@@ -8,14 +10,15 @@ import streamlit as st
 # ============================================================
 # 1. KONFIGURASI APLIKASI DAN LOKASI MODEL
 # ============================================================
+BASE_DIR = Path(__file__).resolve().parent
+ASSETS_DIR = BASE_DIR / "assets"
+MODEL_PATH = BASE_DIR / "model_prediksi_prestasi_siswa.joblib"
+
 st.set_page_config(
     page_title="PrediksiG3 · Prediksi Prestasi Akademik Siswa",
-    page_icon="📘",
+    page_icon=str(ASSETS_DIR / "favicon.png"),
     layout="wide",
 )
-
-BASE_DIR = Path(__file__).resolve().parent
-MODEL_PATH = BASE_DIR / "model_prediksi_prestasi_siswa.joblib"
 
 # Urutan kolom harus sama dengan fitur saat model dilatih.
 FEATURES = ["studytime", "absences", "failures", "Medu", "Fedu", "famsup", "schoolsup"]
@@ -28,6 +31,20 @@ def html(markup: str):
     """Render HTML tanpa indentasi dan tanpa baris kosong (agar tidak dibaca sebagai code block)."""
     cleaned = "\n".join(line.strip() for line in markup.strip().splitlines() if line.strip())
     st.markdown(cleaned, unsafe_allow_html=True)
+
+
+# Aset visual lokal: ikon SVG disematkan sebagai data URI agar dapat tampil tanpa
+# konfigurasi static file server tambahan di Streamlit.
+def asset_data_uri(filename: str) -> str:
+    asset_path = ASSETS_DIR / filename
+    if not asset_path.is_file():
+        raise FileNotFoundError(f"Aset gambar tidak ditemukan: {asset_path}")
+    mime_type = mimetypes.guess_type(asset_path.name)[0] or "application/octet-stream"
+    encoded = base64.b64encode(asset_path.read_bytes()).decode("ascii")
+    return f"data:{mime_type};base64,{encoded}"
+
+
+BRAND_IMAGE = asset_data_uri("brand-mark.svg")
 
 
 html(
@@ -153,7 +170,12 @@ h1, h2, h3, h4, .display {
     transition: transform .15s ease, box-shadow .15s ease;
 }
 .card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
-.card .ico { font-size: 1.8rem; line-height: 1; }
+.card .ico { display: flex; align-items: center; justify-content: flex-start; width: 44px; height: 44px; margin-bottom: .25rem; }
+.card .ico img { display: block; width: 44px; height: 44px; object-fit: contain; }
+.brand-logo { display: inline-block; width: 34px; height: 34px; object-fit: contain; vertical-align: middle; margin-right: .55rem; }
+.footer-logo { display: inline-block; width: 30px; height: 30px; object-fit: contain; vertical-align: middle; margin-right: .45rem; }
+.preset-visual { display: flex; justify-content: center; margin: .15rem auto .45rem; }
+.preset-visual img { width: 42px; height: 42px; object-fit: contain; }
 .card .ct { margin: .6rem 0 .3rem 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.12rem; color: var(--ink); }
 .card .cd { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--ink-soft); }
 .card .tag { display: inline-block; margin-top: .7rem; margin-right: .3rem; padding: .15rem .6rem; border-radius: 999px; background: #eef2fa; border: 1px solid var(--rule); font-size: .76rem; color: var(--ink); font-family: ui-monospace, Menlo, monospace; }
@@ -249,9 +271,9 @@ metrics = {
 # 4. NAVBAR + HERO + STATISTIK
 # ============================================================
 html(
-    """
+    f"""
 <div class="nav"><div class="in">
-<a class="brand" href="#beranda" target="_self">📘 Prediksi<span>G3</span></a>
+<a class="brand" href="#beranda" target="_self"><img class="brand-logo" src="{BRAND_IMAGE}" alt="Logo PrediksiG3">Prediksi<span>G3</span></a>
 <div class="links">
 <a href="#cara-kerja" target="_self">Cara kerja</a>
 <a href="#prediksi" target="_self">Prediksi</a>
@@ -470,9 +492,12 @@ with form_col:
     # ---- Skenario contoh ----
     html('<div class="preset-label">Coba skenario contoh (bukan data siswa nyata)</div>')
     b1, b2, b3 = st.columns(3)
-    b1.button("📊 Rata-rata", on_click=apply_preset, args=("rata",), key="p_rata", use_container_width=True)
-    b2.button("🌟 Rajin & terdukung", on_click=apply_preset, args=("rajin",), key="p_rajin", use_container_width=True)
-    b3.button("⚠️ Berisiko", on_click=apply_preset, args=("berisiko",), key="p_risiko", use_container_width=True)
+    b1.markdown(f'<div class="preset-visual"><img src="{asset_data_uri("preset-average.svg")}" alt="Ilustrasi skenario rata-rata"></div>', unsafe_allow_html=True)
+    b1.button("Rata-rata", on_click=apply_preset, args=("rata",), key="p_rata", use_container_width=True)
+    b2.markdown(f'<div class="preset-visual"><img src="{asset_data_uri("preset-strong.svg")}" alt="Ilustrasi skenario rajin"></div>', unsafe_allow_html=True)
+    b2.button("Rajin & terdukung", on_click=apply_preset, args=("rajin",), key="p_rajin", use_container_width=True)
+    b3.markdown(f'<div class="preset-visual"><img src="{asset_data_uri("preset-risk.svg")}" alt="Ilustrasi skenario berisiko"></div>', unsafe_allow_html=True)
+    b3.button("Berisiko", on_click=apply_preset, args=("berisiko",), key="p_risiko", use_container_width=True)
 
     # ---- 1. Kebiasaan belajar ----
     with st.container(border=True):
@@ -658,18 +683,18 @@ head(
 )
 
 FEATURE_INFO = [
-    ("⏱️", "Waktu belajar", "studytime", "Perkiraan total waktu belajar siswa dalam satu minggu, bukan per hari.", "kode 1–4"),
-    ("📅", "Ketidakhadiran", "absences", "Jumlah hari siswa tidak hadir di sekolah.", "0–32 hari"),
-    ("📉", "Kegagalan akademik", "failures", "Jumlah mata pelajaran/kelas yang pernah gagal pada riwayat sebelumnya.", "kode 0–3"),
-    ("👩", "Pendidikan ibu", "Medu", "Jenjang pendidikan formal tertinggi yang dicapai ibu.", "kode 0–4"),
-    ("👨", "Pendidikan ayah", "Fedu", "Jenjang pendidikan formal tertinggi yang dicapai ayah.", "kode 0–4"),
-    ("🏠", "Dukungan keluarga", "famsup", "Ada atau tidaknya dukungan pendidikan dari keluarga.", "yes / no"),
-    ("🏫", "Dukungan sekolah", "schoolsup", "Ada atau tidaknya dukungan pendidikan tambahan dari sekolah.", "yes / no"),
+    ("studytime.svg", "Waktu belajar", "studytime", "Perkiraan total waktu belajar siswa dalam satu minggu, bukan per hari.", "kode 1–4"),
+    ("absences.svg", "Ketidakhadiran", "absences", "Jumlah hari siswa tidak hadir di sekolah.", "0–32 hari"),
+    ("failures.svg", "Kegagalan akademik", "failures", "Jumlah mata pelajaran/kelas yang pernah gagal pada riwayat sebelumnya.", "kode 0–3"),
+    ("mother-education.svg", "Pendidikan ibu", "Medu", "Jenjang pendidikan formal tertinggi yang dicapai ibu.", "kode 0–4"),
+    ("father-education.svg", "Pendidikan ayah", "Fedu", "Jenjang pendidikan formal tertinggi yang dicapai ayah.", "kode 0–4"),
+    ("family-support.svg", "Dukungan keluarga", "famsup", "Ada atau tidaknya dukungan pendidikan dari keluarga.", "yes / no"),
+    ("school-support.svg", "Dukungan sekolah", "schoolsup", "Ada atau tidaknya dukungan pendidikan tambahan dari sekolah.", "yes / no"),
 ]
 cards = "".join(
-    f'<div class="card"><div class="ico">{ico}</div><div class="ct">{name}</div>'
+    f'<div class="card"><div class="ico"><img src="{asset_data_uri(icon_file)}" alt="Ilustrasi {name}"></div><div class="ct">{name}</div>'
     f'<p class="cd">{desc}</p><span class="tag">{code}</span><span class="tag">{rng}</span></div>'
-    for ico, name, code, desc, rng in FEATURE_INFO
+    for icon_file, name, code, desc, rng in FEATURE_INFO
 )
 html(f'<div class="grid">{cards}</div>')
 
@@ -693,11 +718,11 @@ if metrics:
 html(
     f"""
 <div class="grid">
-<div class="card"><div class="ico">🗂️</div><div class="ct">Dataset</div>
+<div class="card"><div class="ico"><img src="{asset_data_uri("dataset.svg")}" alt="Ilustrasi dataset"></div><div class="ct">Dataset</div>
 <p class="cd">UCI Student Performance (berkas student-por): data siswa sekolah menengah di Portugal yang memuat kebiasaan belajar, latar keluarga, dan nilai G3 (skala 0–20).</p></div>
-<div class="card"><div class="ico">🧮</div><div class="ct">Model</div>
+<div class="card"><div class="ico"><img src="{asset_data_uri("model.svg")}" alt="Ilustrasi model"></div><div class="ct">Model</div>
 <p class="cd">{nama_model}. Model mempelajari hubungan antara tujuh variabel input dan nilai akhir G3, lalu menghasilkan satu angka estimasi.</p>{metric_pills}</div>
-<div class="card"><div class="ico">⚠️</div><div class="ct">Batasan</div>
+<div class="card"><div class="ico"><img src="{asset_data_uri("limitations.svg")}" alt="Ilustrasi batasan"></div><div class="ct">Batasan</div>
 <ul>
 <li>Hasil berupa estimasi, bukan nilai resmi.</li>
 <li>Hanya memakai tujuh variabel, banyak faktor lain tidak ikut dihitung.</li>
@@ -749,11 +774,11 @@ with st.expander("Apa arti grafik pada simulasi “bagaimana jika”?"):
 # 11. FOOTER
 # ============================================================
 html(
-    """
+    f"""
 <div class="footer">
 <div class="cols">
 <div>
-<div class="fb">📘 Prediksi<span>G3</span></div>
+<div class="fb"><img class="footer-logo" src="{BRAND_IMAGE}" alt="Logo PrediksiG3">Prediksi<span>G3</span></div>
 <p>Aplikasi estimasi nilai akhir siswa berbasis model regresi, dibuat dengan Streamlit.</p>
 </div>
 <div>
