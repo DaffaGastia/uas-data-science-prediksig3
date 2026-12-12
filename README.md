@@ -4,7 +4,7 @@
 
 ### Analisis Faktor Sosial, Keluarga, dan Kebiasaan Belajar serta Prediksi Prestasi Akademik Siswa
 
-*Multiple Linear Regression vs Random Forest Regressor pada Student Performance Dataset*
+_Multiple Linear Regression vs Random Forest Regressor pada Student Performance Dataset_
 
 <br>
 
@@ -51,15 +51,15 @@
 
 **PrediksiG3** adalah aplikasi web berbasis machine learning yang memperkirakan **nilai akhir siswa (G3, skala 0–20)** dari tujuh variabel: kebiasaan belajar, kehadiran, riwayat kegagalan akademik, pendidikan orang tua, dan dukungan pendidikan.
 
-Proyek ini merupakan tindak lanjut dari penelitian **Data Science end-to-end** pada *Student Performance Dataset* (UCI Machine Learning Repository), mulai dari pemahaman bisnis, persiapan data, EDA dan uji statistik, pemodelan, evaluasi, sampai penerapan ke aplikasi **Streamlit**.
+Proyek ini merupakan tindak lanjut dari penelitian **Data Science end-to-end** pada _Student Performance Dataset_ (UCI Machine Learning Repository), mulai dari pemahaman bisnis, persiapan data, EDA dan uji statistik, pemodelan, evaluasi, sampai penerapan ke aplikasi **Streamlit**.
 
-| | |
-|---|---|
-| 🎯 **Target prediksi** | `G3`, nilai akhir mata pelajaran Bahasa Portugis (0–20) |
-| 🧮 **Model terbaik** | Multiple Linear Regression |
-| 📏 **Kinerja (data uji)** | MAE **2,1761** · RMSE **2,8484** · R² **0,1680** |
-| 🗂️ **Data** | `student-por.csv`, 649 siswa, 33 atribut |
-| 🖥️ **Aplikasi** | Streamlit, prediksi real-time + simulasi "bagaimana jika" |
+|                           |                                                           |
+| ------------------------- | --------------------------------------------------------- |
+| 🎯 **Target prediksi**    | `G3`, nilai akhir mata pelajaran Bahasa Portugis (0–20)   |
+| 🧮 **Model terbaik**      | Multiple Linear Regression                                |
+| 📏 **Kinerja (data uji)** | MAE **2,1761** · RMSE **2,8484** · R² **0,1680**          |
+| 🗂️ **Data**               | `student-por.csv`, 649 siswa, 33 atribut                  |
+| 🖥️ **Aplikasi**           | Streamlit, prediksi real-time + simulasi "bagaimana jika" |
 
 > ⚠️ **Hasil prediksi adalah estimasi awal**, bukan nilai resmi dan bukan satu-satunya dasar keputusan akademik. Nilai R² yang masih rendah (0,1680) menunjukkan bahwa tujuh variabel ini hanya menjelaskan sebagian kecil variasi nilai siswa.
 
@@ -85,16 +85,16 @@ Penilaian prestasi siswa sering hanya berfokus pada nilai, padahal ada informasi
 
 ## 🚀 Fitur Aplikasi
 
-| Fitur | Keterangan |
-|---|---|
-| ⚡ **Prediksi real-time** | Estimasi G3 langsung berubah setiap kali input diubah, tanpa tombol submit |
-| 🧾 **Tujuh variabel input** | `studytime`, `absences`, `failures`, `Medu`, `Fedu`, `famsup`, `schoolsup` |
-| 🎛️ **Gauge nilai** | Tampilan nilai estimasi dengan kategori deskriptif dan ringkasan input |
+| Fitur                            | Keterangan                                                                                                  |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| ⚡ **Prediksi real-time**        | Estimasi G3 langsung berubah setiap kali input diubah, tanpa tombol submit                                  |
+| 🧾 **Tujuh variabel input**      | `studytime`, `absences`, `failures`, `Medu`, `Fedu`, `famsup`, `schoolsup`                                  |
+| 🎛️ **Gauge nilai**               | Tampilan nilai estimasi dengan kategori deskriptif dan ringkasan input                                      |
 | 🔮 **Simulasi "bagaimana jika"** | Grafik estimasi G3 saat satu faktor diubah dan faktor lain tetap (waktu belajar, ketidakhadiran, kegagalan) |
-| 🧪 **Skenario contoh** | Tombol cepat: *Rata-rata*, *Rajin & terdukung*, *Berisiko* (bukan data siswa nyata) |
-| ⬇️ **Unduh hasil** | Ekspor input dan hasil prediksi ke berkas CSV |
-| 📚 **Panduan terintegrasi** | Penjelasan tiap variabel, tentang data dan model, serta FAQ |
-| 🌗 **Tampilan responsif** | Navbar, kartu, dan panel hasil yang menempel saat scroll, nyaman di mode terang maupun gelap |
+| 🧪 **Skenario contoh**           | Tombol cepat: _Rata-rata_, _Rajin & terdukung_, _Berisiko_ (bukan data siswa nyata)                         |
+| ⬇️ **Unduh hasil**               | Ekspor input dan hasil prediksi ke berkas CSV                                                               |
+| 📚 **Panduan terintegrasi**      | Penjelasan tiap variabel, tentang data dan model, serta FAQ                                                 |
+| 🌗 **Tampilan responsif**        | Navbar, kartu, dan panel hasil yang menempel saat scroll, nyaman di mode terang maupun gelap                |
 
 <!-- Tambahkan tangkapan layar setelah repository dibuat:
 ![Tampilan PrediksiG3](docs/screenshot.png)
@@ -115,45 +115,45 @@ flowchart LR
     E --> F["6. Deployment<br/>Aplikasi Streamlit"]
 ```
 
-| Tahap | Isi utama |
-|---|---|
-| **Bab I, Business Understanding** | Latar belakang, rumusan masalah, tujuan, stakeholder, ruang lingkup |
-| **Bab II, Data Understanding & Preparation** | Sumber data, data dictionary, pemeriksaan kualitas, pemilihan variabel |
-| **Bab III, EDA & Statistical Analysis** | Analisis univariat, bivariat, multivariat; korelasi Spearman, Mann-Whitney U, koreksi Holm |
-| **Bab IV, Modeling** | Penentuan fitur, One-Hot Encoding, StandardScaler, split 80:20, MLR dan Random Forest |
-| **Bab V, Evaluation & Deployment** | MAE, RMSE, R², 5-Fold CV, rekomendasi, aplikasi Streamlit |
-| **Bab VI, Kesimpulan & Saran** | Model terbaik, keterbatasan, arah pengembangan |
+| Tahap                                        | Isi utama                                                                                  |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **Bab I, Business Understanding**            | Latar belakang, rumusan masalah, tujuan, stakeholder, ruang lingkup                        |
+| **Bab II, Data Understanding & Preparation** | Sumber data, data dictionary, pemeriksaan kualitas, pemilihan variabel                     |
+| **Bab III, EDA & Statistical Analysis**      | Analisis univariat, bivariat, multivariat; korelasi Spearman, Mann-Whitney U, koreksi Holm |
+| **Bab IV, Modeling**                         | Penentuan fitur, One-Hot Encoding, StandardScaler, split 80:20, MLR dan Random Forest      |
+| **Bab V, Evaluation & Deployment**           | MAE, RMSE, R², 5-Fold CV, rekomendasi, aplikasi Streamlit                                  |
+| **Bab VI, Kesimpulan & Saran**               | Model terbaik, keterbatasan, arah pengembangan                                             |
 
 ---
 
 ## 🗂️ Dataset
 
-| Informasi | Keterangan |
-|---|---|
-| Nama dataset | Student Performance |
-| Sumber | UCI Machine Learning Repository (Cortez, 2008) |
-| File utama | `student-por.csv` (mata pelajaran Bahasa Portugis) |
-| Jumlah observasi | **649** siswa |
-| Jumlah atribut | **33** kolom (17 bertipe object, 16 integer) |
-| Wilayah | Dua sekolah menengah di Portugal (GP dan MS) |
-| Format | CSV, pemisah titik koma (`;`) |
-| Target | `G3`, nilai akhir (0–20) |
-| Kualitas data | 0 *missing value*, 0 baris duplikat identik |
+| Informasi        | Keterangan                                         |
+| ---------------- | -------------------------------------------------- |
+| Nama dataset     | Student Performance                                |
+| Sumber           | UCI Machine Learning Repository (Cortez, 2008)     |
+| File utama       | `student-por.csv` (mata pelajaran Bahasa Portugis) |
+| Jumlah observasi | **649** siswa                                      |
+| Jumlah atribut   | **33** kolom (17 bertipe object, 16 integer)       |
+| Wilayah          | Dua sekolah menengah di Portugal (GP dan MS)       |
+| Format           | CSV, pemisah titik koma (`;`)                      |
+| Target           | `G3`, nilai akhir (0–20)                           |
+| Kualitas data    | 0 _missing value_, 0 baris duplikat identik        |
 
 Dataset Matematika (`student-mat.csv`, 395 observasi) **tidak digabungkan** dalam analisis utama.
 
 ### Variabel yang dipakai
 
-| Peran | Variabel | Arti | Rentang |
-|---|---|---|---|
-| Input | `studytime` | Waktu belajar mingguan | 1 (<2 jam), 2 (2–5 jam), 3 (5–10 jam), 4 (>10 jam) |
-| Input | `absences` | Jumlah ketidakhadiran | 0–32 |
-| Input | `failures` | Jumlah kegagalan akademik sebelumnya | 0–3 |
-| Input | `Medu` | Pendidikan ibu | 0–4 |
-| Input | `Fedu` | Pendidikan ayah | 0–4 |
-| Input | `famsup` | Dukungan pendidikan keluarga | yes / no |
-| Input | `schoolsup` | Dukungan pendidikan tambahan sekolah | yes / no |
-| **Target** | **`G3`** | **Nilai akhir siswa** | **0–20** |
+| Peran      | Variabel    | Arti                                 | Rentang                                            |
+| ---------- | ----------- | ------------------------------------ | -------------------------------------------------- |
+| Input      | `studytime` | Waktu belajar mingguan               | 1 (<2 jam), 2 (2–5 jam), 3 (5–10 jam), 4 (>10 jam) |
+| Input      | `absences`  | Jumlah ketidakhadiran                | 0–32                                               |
+| Input      | `failures`  | Jumlah kegagalan akademik sebelumnya | 0–3                                                |
+| Input      | `Medu`      | Pendidikan ibu                       | 0–4                                                |
+| Input      | `Fedu`      | Pendidikan ayah                      | 0–4                                                |
+| Input      | `famsup`    | Dukungan pendidikan keluarga         | yes / no                                           |
+| Input      | `schoolsup` | Dukungan pendidikan tambahan sekolah | yes / no                                           |
+| **Target** | **`G3`**    | **Nilai akhir siswa**                | **0–20**                                           |
 
 > `G1` dan `G2` (nilai periode sebelumnya) **sengaja tidak dipakai** karena berkorelasi sangat kuat dengan `G3`. Penelitian ini berfokus pada faktor sosial, keluarga, dan kebiasaan belajar.
 
@@ -163,21 +163,21 @@ Dataset Matematika (`student-mat.csv`, 395 observasi) **tidak digabungkan** dala
 
 1. **Memuat data** dengan Pandas menggunakan `sep=";"`.
 2. **Memeriksa struktur dan tipe data** (baris, kolom, nama atribut).
-3. **Memeriksa *missing value* dan duplikasi.** Hasilnya nol, sehingga tidak perlu imputasi.
+3. **Memeriksa _missing value_ dan duplikasi.** Hasilnya nol, sehingga tidak perlu imputasi.
 4. **Memeriksa rentang dan konsistensi nilai** sesuai dokumentasi dataset. Nilai ketidakhadiran yang tinggi **tidak dihapus** karena bisa menggambarkan kondisi nyata.
 5. **Memilih variabel** penelitian (tujuh input + target `G3`).
-6. **Menyesuaikan data untuk pemodelan:** *One-Hot Encoding* untuk `famsup` dan `schoolsup`; *StandardScaler* untuk variabel numerik pada Multiple Linear Regression.
+6. **Menyesuaikan data untuk pemodelan:** _One-Hot Encoding_ untuk `famsup` dan `schoolsup`; _StandardScaler_ untuk variabel numerik pada Multiple Linear Regression.
 
 ### Statistik deskriptif
 
-| Variabel | Min | Maks | Rata-rata | Median |
-|---|---:|---:|---:|---:|
-| `age` | 15 | 22 | 16,74 | 17 |
-| `studytime` | 1 | 4 | 1,93 | 2 |
-| `absences` | 0 | 32 | 3,66 | 2 |
-| `G1` | 0 | 19 | 11,40 | 11 |
-| `G2` | 0 | 19 | 11,57 | 11 |
-| `G3` | 0 | 19 | 11,91 | 12 |
+| Variabel    | Min | Maks | Rata-rata | Median |
+| ----------- | --: | ---: | --------: | -----: |
+| `age`       |  15 |   22 |     16,74 |     17 |
+| `studytime` |   1 |    4 |      1,93 |      2 |
+| `absences`  |   0 |   32 |      3,66 |      2 |
+| `G1`        |   0 |   19 |     11,40 |     11 |
+| `G2`        |   0 |   19 |     11,57 |     11 |
+| `G3`        |   0 |   19 |     11,91 |     12 |
 
 Standar deviasi `G3` adalah **3,23**.
 
@@ -194,42 +194,42 @@ Standar deviasi `G3` adalah **3,23**.
 ### Distribusi nilai akhir (G3)
 
 | Kelompok nilai | Jumlah siswa | Persentase |
-|---|---:|---:|
-| 0–9 | 100 | 15,41% |
-| 10–14 | 418 | 64,41% |
-| 15–20 | 131 | 20,18% |
+| -------------- | -----------: | ---------: |
+| 0–9            |          100 |     15,41% |
+| 10–14          |          418 |     64,41% |
+| 15–20          |          131 |     20,18% |
 
 > Pengelompokan ini hanya untuk memudahkan visualisasi dan **bukan batas kelulusan resmi**.
 
 ### Hubungan tiap faktor dengan nilai akhir
 
-| Faktor | Uji | Hasil | Interpretasi |
-|---|---|---|---|
-| `failures` | Spearman | ρ = **−0,448**, p < 0,001 | Hubungan negatif **terkuat** di antara faktor utama |
-| `Medu` | Spearman | ρ = 0,284, p < 0,001 | Positif, lemah |
-| `studytime` | Spearman | ρ = 0,275, p < 0,001 | Positif, lemah |
-| `Fedu` | Spearman | ρ = 0,235, p < 0,001 | Positif, lemah |
-| `absences` | Spearman | ρ = −0,159, p < 0,001 | Negatif, lemah |
-| `famsup` | Mann-Whitney U | p = 0,455 | Tidak ada perbedaan signifikan |
+| Faktor      | Uji            | Hasil                       | Interpretasi                                                           |
+| ----------- | -------------- | --------------------------- | ---------------------------------------------------------------------- |
+| `failures`  | Spearman       | ρ = **−0,448**, p < 0,001   | Hubungan negatif **terkuat** di antara faktor utama                    |
+| `Medu`      | Spearman       | ρ = 0,284, p < 0,001        | Positif, lemah                                                         |
+| `studytime` | Spearman       | ρ = 0,275, p < 0,001        | Positif, lemah                                                         |
+| `Fedu`      | Spearman       | ρ = 0,235, p < 0,001        | Positif, lemah                                                         |
+| `absences`  | Spearman       | ρ = −0,159, p < 0,001       | Negatif, lemah                                                         |
+| `famsup`    | Mann-Whitney U | p = 0,455                   | Tidak ada perbedaan signifikan                                         |
 | `schoolsup` | Mann-Whitney U | p = 0,026 (Holm: **0,052**) | Signifikan pada uji tunggal, **tidak signifikan** setelah koreksi Holm |
 
 Taraf signifikansi α = 0,05, dengan koreksi **Holm** untuk pengujian berganda.
 
 ### Rata-rata G3 per kelompok
 
-| Waktu belajar | Rata-rata G3 | | Riwayat kegagalan | Rata-rata G3 |
-|---|---:|---|---|---:|
-| < 2 jam | 10,84 | | 0 kali | 12,51 |
-| 2–5 jam | 12,09 | | 1 kali | 8,64 |
-| 5–10 jam | 13,23 | | 2 kali | 8,81 |
-| > 10 jam | 13,06 | | 3 kali | 8,07 |
+| Waktu belajar | Rata-rata G3 |     | Riwayat kegagalan | Rata-rata G3 |
+| ------------- | -----------: | --- | ----------------- | -----------: |
+| < 2 jam       |        10,84 |     | 0 kali            |        12,51 |
+| 2–5 jam       |        12,09 |     | 1 kali            |         8,64 |
+| 5–10 jam      |        13,23 |     | 2 kali            |         8,81 |
+| > 10 jam      |        13,06 |     | 3 kali            |         8,07 |
 
 | Ketidakhadiran | Rata-rata G3 |
-|---|---:|
-| 0 kali | 12,04 |
-| 1–3 kali | 12,12 |
-| 4–10 kali | 11,91 |
-| > 10 kali | 10,65 |
+| -------------- | -----------: |
+| 0 kali         |        12,04 |
+| 1–3 kali       |        12,12 |
+| 4–10 kali      |        11,91 |
+| > 10 kali      |        10,65 |
 
 ### Poin penting
 
@@ -265,13 +265,13 @@ flowchart LR
 
 ### Konfigurasi
 
-| Komponen | Multiple Linear Regression | Random Forest Regressor |
-|---|---|---|
-| Peran | Model dasar (hubungan linear) | Pembanding (pola non-linear, ensemble pohon) |
-| Encoding | One-Hot Encoding (`famsup`, `schoolsup`) | One-Hot Encoding (`famsup`, `schoolsup`) |
-| Scaling | `StandardScaler` pada variabel numerik | Tidak diperlukan |
-| Parameter | Bawaan | `n_estimators=300`, `min_samples_leaf=2`, `random_state=42` |
-| Pembagian data | 80% training (519), 20% testing (130), `random_state=42` | sama |
+| Komponen       | Multiple Linear Regression                               | Random Forest Regressor                                     |
+| -------------- | -------------------------------------------------------- | ----------------------------------------------------------- |
+| Peran          | Model dasar (hubungan linear)                            | Pembanding (pola non-linear, ensemble pohon)                |
+| Encoding       | One-Hot Encoding (`famsup`, `schoolsup`)                 | One-Hot Encoding (`famsup`, `schoolsup`)                    |
+| Scaling        | `StandardScaler` pada variabel numerik                   | Tidak diperlukan                                            |
+| Parameter      | Bawaan                                                   | `n_estimators=300`, `min_samples_leaf=2`, `random_state=42` |
+| Pembagian data | 80% training (519), 20% testing (130), `random_state=42` | sama                                                        |
 
 ### Pentingnya fitur (Random Forest)
 
@@ -283,10 +283,10 @@ Urutan kepentingan fitur: **`failures`** (tertinggi) → `absences` → `Fedu` �
 
 Evaluasi memakai **130 data uji** dan **5-Fold Cross Validation**.
 
-| Model | MAE ↓ | RMSE ↓ | R² ↑ | Rata-rata CV RMSE ↓ | Std CV RMSE ↓ |
-|---|---:|---:|---:|---:|---:|
-| **Multiple Linear Regression** 🏆 | **2,1761** | **2,8484** | **0,1680** | **2,8901** | **0,3341** |
-| Random Forest Regressor | 2,2371 | 3,0447 | 0,0494 | 2,9306 | 0,3413 |
+| Model                             |      MAE ↓ |     RMSE ↓ |       R² ↑ | Rata-rata CV RMSE ↓ | Std CV RMSE ↓ |
+| --------------------------------- | ---------: | ---------: | ---------: | ------------------: | ------------: |
+| **Multiple Linear Regression** 🏆 | **2,1761** | **2,8484** | **0,1680** |          **2,8901** |    **0,3341** |
+| Random Forest Regressor           |     2,2371 |     3,0447 |     0,0494 |              2,9306 |        0,3413 |
 
 **Cara membaca:**
 
@@ -312,18 +312,18 @@ flowchart LR
 
 ### Bagian-bagian halaman
 
-| Bagian | Isi |
-|---|---|
-| **Beranda** | Hero, ringkasan, statistik singkat |
-| **Cara kerja** | Tiga langkah penggunaan |
-| **Prediksi** | Form input, skenario contoh, panel hasil, simulasi "bagaimana jika" |
-| **Faktor** | Penjelasan tujuh variabel dan rentang nilainya |
-| **Tentang** | Dataset, model (beserta metrik jika tersimpan di berkas model), batasan |
-| **FAQ** | Pertanyaan yang sering muncul |
+| Bagian         | Isi                                                                     |
+| -------------- | ----------------------------------------------------------------------- |
+| **Beranda**    | Hero, ringkasan, statistik singkat                                      |
+| **Cara kerja** | Tiga langkah penggunaan                                                 |
+| **Prediksi**   | Form input, skenario contoh, panel hasil, simulasi "bagaimana jika"     |
+| **Faktor**     | Penjelasan tujuh variabel dan rentang nilainya                          |
+| **Tentang**    | Dataset, model (beserta metrik jika tersimpan di berkas model), batasan |
+| **FAQ**        | Pertanyaan yang sering muncul                                           |
 
 ### Format berkas model
 
-Aplikasi memuat `model_prediksi_prestasi_siswa.joblib` berupa *dictionary*:
+Aplikasi memuat `model_prediksi_prestasi_siswa.joblib` berupa _dictionary_:
 
 ```python
 {
@@ -339,7 +339,7 @@ Urutan kolom input harus sama dengan saat pelatihan:
 studytime, absences, failures, Medu, Fedu, famsup, schoolsup
 ```
 
-> ℹ️ `famsup` dan `schoolsup` dikirim sebagai teks `"yes"` / `"no"`, sehingga *pipeline* terlatih harus menyertakan tahap One-Hot Encoding.
+> ℹ️ `famsup` dan `schoolsup` dikirim sebagai teks `"yes"` / `"no"`, sehingga _pipeline_ terlatih harus menyertakan tahap One-Hot Encoding.
 
 ---
 
@@ -398,12 +398,12 @@ Aplikasi terbuka otomatis di `http://localhost:8501`.
 
 ### Pemecahan masalah
 
-| Masalah | Solusi |
-|---|---|
+| Masalah                      | Solusi                                                                      |
+| ---------------------------- | --------------------------------------------------------------------------- |
 | `File model tidak ditemukan` | Pastikan `model_prediksi_prestasi_siswa.joblib` satu folder dengan `app.py` |
-| `Model gagal dimuat` | Samakan versi scikit-learn dan joblib dengan lingkungan pelatihan |
-| Prediksi gagal | Pastikan kolom dan urutan fitur model sama dengan daftar di atas |
-| Font tidak berubah | Font dimuat dari Google Fonts, perlu koneksi internet |
+| `Model gagal dimuat`         | Samakan versi scikit-learn dan joblib dengan lingkungan pelatihan           |
+| Prediksi gagal               | Pastikan kolom dan urutan fitur model sama dengan daftar di atas            |
+| Font tidak berubah           | Font dimuat dari Google Fonts, perlu koneksi internet                       |
 
 ---
 
@@ -411,7 +411,7 @@ Aplikasi terbuka otomatis di `http://localhost:8501`.
 
 1. Unggah semua berkas (termasuk `.joblib` dan `requirements.txt`) ke repository GitHub **publik**.
 2. Buka [share.streamlit.io](https://share.streamlit.io) dan masuk dengan akun GitHub.
-3. Pilih **Create app**, lalu isi repository, *branch* `main`, dan *main file path* `app.py`.
+3. Pilih **Create app**, lalu isi repository, _branch_ `main`, dan _main file path_ `app.py`.
 4. Klik **Deploy** dan tunggu proses instalasi selesai.
 
 ---
@@ -452,13 +452,13 @@ Berdasarkan hasil analisis, penelitian ini merekomendasikan:
 
 **Kelompok 1 · Program Studi Informatika · Fakultas Ilmu Komputer · Universitas Jember · 2026**
 
-| No | Nama |
-|---:|---|
-| 1 | Daffa Gastia Prabaswara |
-| 2 | Raditya Fahrizal Diandra |
-| 3 | Rio Rhespaty A |
-| 4 | Ahmad Nuhan T |
-| 5 | Prayudha Afrizal Erlangga |
+|  No | Nama                      |
+| --: | ------------------------- |
+|   1 | Daffa Gastia Prabaswara   |
+|   2 | Raditya Fahrizal Diandra  |
+|   3 | Rio Rhespaty A            |
+|   4 | Ahmad Nuhan T             |
+|   5 | Prayudha Afrizal Erlangga |
 
 Proyek ini dikembangkan untuk memenuhi tugas **Ujian Akhir Semester (UAS)** mata kuliah **Data Science**.
 
@@ -466,12 +466,12 @@ Proyek ini dikembangkan untuk memenuhi tugas **Ujian Akhir Semester (UAS)** mata
 
 ## 📚 Referensi
 
-1. Cortez, P. (2008). *Student Performance* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5TG7T
-2. Cortez, P., & Silva, A. (2008). Using data mining to predict secondary school student performance. *Proceedings of the 5th Future Business Technology Conference (FUBUTEC 2008)*, 5–12. EUROSIS. https://www3.dsi.uminho.pt/pcortez/student.pdf
-3. Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C., & Wirth, R. (2000). *CRISP-DM 1.0: Step-by-step data mining guide*. SPSS Inc.
-4. Mahyudi, M., Endaryono, & Ristiawan, R. (2026). Predicting student final grades using Random Forest algorithms and Linear Regression. *Jurnal Sistem Cerdas, 8*(3), 441–448. https://doi.org/10.37396/jsc.v8i3.618
-5. Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods, 17*, 261–272. https://doi.org/10.1038/s41592-019-0686-2
-6. Streamlit. (n.d.). *Streamlit documentation*. https://docs.streamlit.io/
+1. Cortez, P. (2008). _Student Performance_ [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5TG7T
+2. Cortez, P., & Silva, A. (2008). Using data mining to predict secondary school student performance. _Proceedings of the 5th Future Business Technology Conference (FUBUTEC 2008)_, 5–12. EUROSIS. https://www3.dsi.uminho.pt/pcortez/student.pdf
+3. Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C., & Wirth, R. (2000). _CRISP-DM 1.0: Step-by-step data mining guide_. SPSS Inc.
+4. Mahyudi, M., Endaryono, & Ristiawan, R. (2026). Predicting student final grades using Random Forest algorithms and Linear Regression. _Jurnal Sistem Cerdas, 8_(3), 441–448. https://doi.org/10.37396/jsc.v8i3.618
+5. Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. _Nature Methods, 17_, 261–272. https://doi.org/10.1038/s41592-019-0686-2
+6. Streamlit. (n.d.). _Streamlit documentation_. https://docs.streamlit.io/
 
 Daftar pustaka lengkap tersedia pada proposal penelitian.
 
